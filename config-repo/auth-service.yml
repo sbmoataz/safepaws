@@ -1,0 +1,10 @@
+server:
+  port: 8081
+spring:
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:5432/authdb
+    username: ${DB_USER:safepaws}
+    password: ${DB_PASSWORD:safepaws}
+app:
+  admin:
+    password: ${ADMIN_PASSWORD:Admin123!}

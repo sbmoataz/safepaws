@@ -1,0 +1,10 @@
+CREATE TABLE notification (
+    id BIGSERIAL PRIMARY KEY,
+    event_id VARCHAR(36) NOT NULL UNIQUE,
+    type VARCHAR(20) NOT NULL,
+    recipient VARCHAR(120) NOT NULL,
+    subject VARCHAR(255) NOT NULL,
+    body VARCHAR(1000) NOT NULL,
+    created_at TIMESTAMP(6) WITH TIME ZONE NOT NULL,
+    email_sent BOOLEAN NOT NULL
+);

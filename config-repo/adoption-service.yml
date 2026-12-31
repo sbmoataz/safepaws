@@ -1,0 +1,11 @@
+server:
+  port: 8083
+spring:
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:5432/adoptiondb
+    username: ${DB_USER:safepaws}
+    password: ${DB_PASSWORD:safepaws}
+  rabbitmq:
+    host: ${RABBIT_HOST:localhost}
+    username: guest
+    password: guest

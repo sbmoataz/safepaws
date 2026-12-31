@@ -1,0 +1,110 @@
+### 1
+POST http://localhost:8080/auth-service/api/auth/signin
+Content-Type: application/json
+
+{"username":"admin","password":"Admin123!"}
+
+> {% client.global.set("admin", response.body.accessToken); %}
+
+### 2
+POST http://localhost:8080/auth-service/api/auth/signup
+Content-Type: application/json
+
+{"username":"sami","email":"sami@example.com","password":"Secret123!"}
+
+### 3
+POST http://localhost:8080/auth-service/api/auth/signin
+Content-Type: application/json
+
+{"username":"sami","password":"Secret123!"}
+
+> {% client.global.set("user", response.body.accessToken); %}
+
+### 4
+POST http://localhost:8080/animal-service/api/animals
+Authorization: Bearer {{admin}}
+Content-Type: application/json
+
+{"name":"Rex","species":"DOG","breed":"Berger","ageMonths":24,"sex":"MALE","intakeCondition":"Trouvé, bon état","goodWithKids":true,"goodWithPets":true,"needsExperiencedOwner":false,"needsYard":true,"activityLevel":"HIGH","quarantine":false,"cageId":1}
+
+### 5
+POST http://localhost:8080/animal-service/api/animals/1/vaccines
+Authorization: Bearer {{admin}}
+Content-Type: application/json
+
+{"vaccineName":"Rage","intervalDays":365,"lastDoseOn":"2025-12-01"}
+
+### 6
+POST http://localhost:8080/animal-service/api/vaccines/run-reminders
+Authorization: Bearer {{admin}}
+Content-Type: application/json
+
+### 7
+POST http://localhost:8080/adoption-service/api/matching
+Authorization: Bearer {{user}}
+Content-Type: application/json
+
+{"housing":"HOUSE_WITH_YARD","hasChildren":true,"hasOtherPets":false,"experienced":false,"activityLevel":"MEDIUM"}
+
+### 8
+POST http://localhost:8080/adoption-service/api/foster-families
+Authorization: Bearer {{user}}
+Content-Type: application/json
+
+{"capacity":2,"preferredSpecies":"DOG","profile":{"housing":"HOUSE_WITH_YARD","hasChildren":true,"hasOtherPets":false,"experienced":false,"activityLevel":"MEDIUM"}}
+
+### 9
+POST http://localhost:8080/adoption-service/api/foster-families/1/placements/1
+Authorization: Bearer {{admin}}
+Content-Type: application/json
+
+### 10
+PUT http://localhost:8080/adoption-service/api/placements/1/end?cageId=1
+Authorization: Bearer {{admin}}
+Content-Type: application/json
+
+### 11
+POST http://localhost:8080/adoption-service/api/applications
+Authorization: Bearer {{user}}
+Content-Type: application/json
+
+{"animalId":1,"profile":{"housing":"HOUSE_WITH_YARD","hasChildren":true,"hasOtherPets":false,"experienced":false,"activityLevel":"MEDIUM"}}
+
+### 12
+PUT http://localhost:8080/adoption-service/api/applications/1/status/UNDER_REVIEW
+Authorization: Bearer {{admin}}
+Content-Type: application/json
+
+### 13
+PUT http://localhost:8080/adoption-service/api/applications/1/status/HOME_CHECK
+Authorization: Bearer {{admin}}
+Content-Type: application/json
+
+### 14
+PUT http://localhost:8080/adoption-service/api/applications/1/status/APPROVED
+Authorization: Bearer {{admin}}
+Content-Type: application/json
+
+### 15
+PUT http://localhost:8080/adoption-service/api/applications/1/status/COMPLETED
+Authorization: Bearer {{admin}}
+Content-Type: application/json
+
+### 16
+GET http://localhost:8080/adoption-service/api/applications/1/certificate
+Authorization: Bearer {{user}}
+Content-Type: application/json
+
+### 17
+GET http://localhost:8080/animal-service/api/cages
+Authorization: Bearer {{admin}}
+Content-Type: application/json
+
+### 18
+GET http://localhost:8080/notification-service/api/notifications
+Authorization: Bearer {{admin}}
+Content-Type: application/json
+
+### 19
+GET http://localhost:8080/animal-service/api/animals
+

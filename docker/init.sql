@@ -1,0 +1,4 @@
+CREATE DATABASE authdb;
+CREATE DATABASE animaldb;
+CREATE DATABASE adoptiondb;
+CREATE DATABASE notificationdb;
